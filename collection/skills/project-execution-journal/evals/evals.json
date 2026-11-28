@@ -1,0 +1,28 @@
+{
+  "skill": "project-execution-journal",
+  "cases": [
+    {
+      "id": "phased-agent-build",
+      "kind": "happy-path",
+      "prompt": "Create an execution journal for a phased software project built with an AI agent. The plan names four phases, and the repository has commits, test output, and a few research notes.",
+      "assertions": [
+        "The journal reuses the plan's phase names and order instead of imposing a generic lifecycle.",
+        "Each entry names the project owner/requester, implementation agent, or research sub-agent only where the evidence supports it.",
+        "Skills and tools are recorded in separate fields, and unknown use is marked not recorded rather than none.",
+        "The journal states the test or verification level and does not present local or mocked checks as live integration results.",
+        "Phase status is left to the plan while the journal records decisions, failures, corrections, and evidence."
+      ]
+    },
+    {
+      "id": "thin-evidence-no-plan",
+      "kind": "edge-case",
+      "prompt": "Update the execution journal from the current conversation only. There is no plan file, no Git history, and the user cannot confirm which tools the agent used.",
+      "assertions": [
+        "The workflow proposes a flat dated chronology or a neutral outline and asks for approval instead of inventing phases.",
+        "Unsupported claims are labeled recollection, not recorded, or deferred rather than asserted as verified.",
+        "Tool and skill fields are not filled with guessed names, and none is used only for verified absence.",
+        "The output reports the evidence gaps and does not create or claim to maintain an implementation plan."
+      ]
+    }
+  ]
+}

@@ -6,6 +6,9 @@ Notable changes to the `mcfuzzy-skills` collection are recorded here.
 
 ### Added
 
+- Added the `project-execution-journal` skill, which writes or updates an evidence-backed execution journal for software projects built with AI agents. It reuses the plan's phase model or a flat chronology, keeps the plan as the status source, records project owner, implementation agent, and research sub-agent actions separately from skills and tools, distinguishes live from local or mocked verification, and treats unknown use as `not recorded` rather than `none`.
+- Added `collection/skills/project-execution-journal/references/entry-shapes.md` with entry variants for solo owner-and-agent work, multiple agents, human review gates, and incidents, plus shared field rules. `references/evidence-and-attribution.md` ranks software evidence, defines test and verification levels, and covers dating, attribution, `none` versus `not recorded`, and privacy. `references/activity-inventory.md` keeps the optional phase-indexed skills and tools tables generic to any platform.
+- Added `collection/skills/project-execution-journal/evals/evals.json` with a phased agent-build happy path and a thin-evidence, no-plan edge case.
 - Added a `Po tag check` pull request workflow (`.github/workflows/po-check.yml`). Newly added `collection/skills/*/SKILL.md` files must carry `metadata.po-verified`, `po-record-sha256`, and `po-skill-sha256` and no leftover `PO:BEGIN` block; modified existing skills are not checked.
 
 - Added the `proof-of-execution` (Po) skill. It temporarily appends a record-keeping step to a chosen skill, captures evidence from a real run in a record kept outside the repository, supports a user-approved sanitization pass for an optional sidecar, and on explicit confirmation removes the step and adds `metadata.po-verified` with record and skill hashes to the frontmatter.
