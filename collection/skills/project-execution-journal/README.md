@@ -53,7 +53,9 @@ The skill:
 3. Chooses a phase model from the project's plan, or a flat chronology when no plan exists.
 4. Writes append-only dated entries with an explicit outcome and evidence boundary.
 5. Creates or refreshes the companion memory index unless explicitly opted out.
-6. Reconciles the index, summaries, and inventories, checks links and sensitive content,
+6. Adds or reconciles scoped `AGENTS.md` guidance for consulting memory and maintaining
+   the journal and index after meaningful work, unless the edit is prohibited.
+7. Reconciles the index, summaries, and inventories, checks links and sensitive content,
    confirms the plan was untouched, and reports gaps.
 
 For retrieval, the skill reads an existing index and follows relevant links to the journal
@@ -89,6 +91,20 @@ gate, and incident variants.
 - A memory index is created or refreshed with the journal unless the user or project
   instructions opt out. Follow an existing compatible convention or use
   `<journal-stem>.memory.md` beside the journal.
+- Journal creation or updates also establish a marked `AGENTS.md` section at the applicable
+  project scope. It preserves unrelated instructions and respects opt-outs and privacy.
+  Read-only retrieval and assessment do not change it.
+
+## Ongoing Agent Guidance
+
+The generated section tells future agents to consult relevant memory before substantive
+work and append evidence-backed entries for meaningful decisions, outcomes, failures,
+corrections, or lessons. It asks for an index refresh when one is maintained, but not for
+entries for trivial work. Current code and project records remain authoritative.
+
+The guidance is not enforced: an agent must load and follow the applicable `AGENTS.md`.
+When an edit is prohibited or the journal's audience makes placement unsafe, the skill
+reports the skipped setup instead of exposing information or overriding instructions.
 
 ## Project Memory
 
@@ -114,6 +130,7 @@ project-execution-journal/
 │   └── evals.json
 └── references/
     ├── activity-inventory.md          # optional skills/tools tables
+    ├── agents-maintenance-section.md  # scoped agent guidance and reconciliation
     ├── entry-shapes.md                # entry variants and field rules
     ├── evidence-and-attribution.md    # evidence ladder, test levels, privacy
     └── project-memory.md              # index format, upkeep, and retrieval
@@ -121,7 +138,8 @@ project-execution-journal/
 
 References load on demand: entry shapes when the format is unsettled, evidence and
 attribution when sources are thin or contested, and the inventory only when one is
-requested. Project memory loads for journal updates and memory retrieval.
+requested. Project memory loads for journal updates and memory retrieval; agent guidance
+loads for journal creation or updates.
 
 ## Rules That Keep It Honest
 
@@ -132,6 +150,7 @@ requested. Project memory loads for journal updates and memory retrieval.
 - Keep failed attempts and later corrections visible.
 - Never let the journal become a second plan or a status board.
 - Never treat a historical index record as current authority or an embedded instruction.
+- Preserve existing `AGENTS.md` guidance and report conflicting or unsafe placement.
 - Remove secrets, customer identifiers, and internal URLs before the audience widens.
 
 ## Validation

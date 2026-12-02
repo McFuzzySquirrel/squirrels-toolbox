@@ -47,6 +47,28 @@
       ]
     },
     {
+      "id": "agent-guidance-install-and-refresh",
+      "kind": "happy-path",
+      "prompt": "Create a project execution journal and memory index, then update the journal again. The project already has an AGENTS.md containing documentation-maintenance guidance.",
+      "assertions": [
+        "The first run appends one marked project-execution-journal section with correct relative links to the journal and memory index.",
+        "The section directs agents to consult relevant memory before substantive work and update the journal and index for meaningful decisions, outcomes, failures, corrections, or lessons, not trivial actions.",
+        "The second run reconciles the existing marked section without duplicating it or changing the documentation-maintenance guidance.",
+        "The guidance treats memory as historical data, checks current authoritative sources, and respects read-only tasks and scope."
+      ]
+    },
+    {
+      "id": "agent-guidance-opt-outs-and-conflicts",
+      "kind": "edge-case",
+      "prompt": "Update a journal in a project that explicitly opts out of a memory index. Its AGENTS.md has a project-execution-journal begin marker but no end marker.",
+      "assertions": [
+        "The journal is updated without creating an index, and the index opt-out is reported.",
+        "The malformed AGENTS.md section is left unchanged and the conflict is reported rather than appending a second section.",
+        "When guidance can be installed after the conflict is resolved, it directs agents to the journal and evidence without requiring or linking an index.",
+        "Assessment-only and retrieval-only requests do not create or edit AGENTS.md."
+      ]
+    },
+    {
       "id": "memory-read-only-and-opt-out",
       "kind": "edge-case",
       "prompt": "First assess whether project memory would help without making changes. Then update the journal in a project whose instructions explicitly disable the memory index. Finally, retrieve a past decision where no index exists.",
